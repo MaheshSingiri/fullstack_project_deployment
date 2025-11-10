@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Task Tracker - Frontend</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Task Tracker</h1>
+    <section class="card">
+      <h2>Create Task</h2>
+      <form id="task-form">
+        <input id="title" placeholder="Title" required />
+        <textarea id="description" placeholder="Description"></textarea>
+        <label>
+          Priority
+          <select id="priority">
+            <option>Low</option>
+            <option selected>Medium</option>
+            <option>High</option>
+          </select>
+        </label>
+        <label>
+          Due date
+          <input id="due_date" type="date" required />
+        </label>
+        <button type="submit">Add Task</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Filters</h2>
+      <label>
+        Status
+        <select id="filter-status">
+          <option value="">All</option>
+          <option>Open</option>
+          <option>In Progress</option>
+          <option>Done</option>
+        </select>
+      </label>
+      <label>
+        Priority
+        <select id="filter-priority">
+          <option value="">All</option>
+          <option>Low</option>
+          <option>Medium</option>
+          <option>High</option>
+        </select>
+      </label>
+      <button id="apply-filters">Apply</button>
+      <button id="clear-filters">Clear</button>
+    </section>
+
+    <section class="card">
+      <h2>Tasks</h2>
+      <ul id="task-list"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Smart Insights</h2>
+      <p id="insights">Loading...</p>
+    </section>
+  </div>
+
+  <script src="src/app.js"></script>
+</body>
+</html>

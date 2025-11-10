@@ -1,0 +1,9 @@
+body { font-family: Arial, sans-serif; background:#f6f8fa; color:#111; padding:20px; }
+.container { max-width:900px; margin:0 auto; }
+.card { background:#fff; padding:16px; margin:12px 0; border-radius:8px; box-shadow:0 1px 3px rgba(0,0,0,0.08); }
+input, textarea, select { display:block; width:100%; margin:8px 0; padding:8px; border-radius:4px; border:1px solid #ddd; }
+button { padding:8px 12px; border-radius:6px; border:none; background:#0b69ff; color:#fff; cursor:pointer; }
+button[disabled]{ opacity:0.6; cursor:not-allowed; }
+#task-list { list-style:none; padding:0; }
+#task-list li { padding:8px; border-bottom:1px solid #eee; display:flex; justify-content:space-between; align-items:center; }
+.meta { font-size:12px; color:#555; }
