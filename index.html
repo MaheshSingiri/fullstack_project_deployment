@@ -3,68 +3,110 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Task Tracker - Frontend</title>
+  <title>Task Tracker — Responsive</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="container">
-    <h1>Task Tracker</h1>
-    <section class="card">
-      <h2>Create Task</h2>
-      <form id="task-form">
-        <input id="title" placeholder="Title" required />
-        <textarea id="description" placeholder="Description"></textarea>
-        <label>
-          Priority
-          <select id="priority">
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <h1>Task Tracker</h1>
+        <p class="tag">Create tasks · Update status · Smart insights</p>
+      </div>
+      <button id="refresh-btn" class="icon-btn" title="Refresh">⟳</button>
+    </header>
+
+    <main class="main">
+      <section class="panel panel-form" aria-labelledby="create-heading">
+        <h2 id="create-heading">Create Task</h2>
+        <form id="task-form" class="form" autocomplete="off">
+          <label class="field">
+            <span class="label">Title</span>
+            <input id="title" name="title" required aria-required="true" placeholder="Short title" />
+          </label>
+
+          <label class="field">
+            <span class="label">Description</span>
+            <textarea id="description" name="description" placeholder="Optional description"></textarea>
+          </label>
+
+          <div class="row">
+            <label class="field small">
+              <span class="label">Priority</span>
+              <select id="priority" name="priority">
+                <option>Low</option>
+                <option selected>Medium</option>
+                <option>High</option>
+              </select>
+            </label>
+
+            <label class="field small">
+              <span class="label">Due date</span>
+              <input id="due_date" name="due_date" type="date" required />
+            </label>
+          </div>
+
+          <div class="actions">
+            <button id="add-btn" class="btn primary" type="submit">Add Task</button>
+            <button id="reset-btn" type="button" class="btn secondary">Reset</button>
+          </div>
+          <div id="create-msg" class="msg" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <section class="panel panel-controls" aria-labelledby="filters-heading">
+        <h2 id="filters-heading">Filters & Insights</h2>
+
+        <div class="field">
+          <label class="label">Status</label>
+          <select id="filter-status">
+            <option value="">All</option>
+            <option>Open</option>
+            <option>In Progress</option>
+            <option>Done</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="label">Priority</label>
+          <select id="filter-priority">
+            <option value="">All</option>
             <option>Low</option>
-            <option selected>Medium</option>
+            <option>Medium</option>
             <option>High</option>
           </select>
-        </label>
-        <label>
-          Due date
-          <input id="due_date" type="date" required />
-        </label>
-        <button type="submit">Add Task</button>
-      </form>
-    </section>
+        </div>
 
-    <section class="card">
-      <h2>Filters</h2>
-      <label>
-        Status
-        <select id="filter-status">
-          <option value="">All</option>
-          <option>Open</option>
-          <option>In Progress</option>
-          <option>Done</option>
-        </select>
-      </label>
-      <label>
-        Priority
-        <select id="filter-priority">
-          <option value="">All</option>
-          <option>Low</option>
-          <option>Medium</option>
-          <option>High</option>
-        </select>
-      </label>
-      <button id="apply-filters">Apply</button>
-      <button id="clear-filters">Clear</button>
-    </section>
+        <div class="field">
+          <label class="label">Sort by</label>
+          <select id="sort-by">
+            <option value="due_date">Due date (asc)</option>
+            <option value="created_at">Created (desc)</option>
+          </select>
+        </div>
 
-    <section class="card">
-      <h2>Tasks</h2>
-      <ul id="task-list"></ul>
-    </section>
+        <div class="actions small">
+          <button id="apply-filters" class="btn">Apply</button>
+          <button id="clear-filters" class="btn secondary">Clear</button>
+        </div>
 
-    <section class="card">
-      <h2>Smart Insights</h2>
-      <p id="insights">Loading...</p>
-    </section>
+        <div class="insights-card">
+          <h3>Smart Insights</h3>
+          <div id="insights" class="insights">Loading…</div>
+        </div>
+      </section>
+
+      <section class="panel panel-list" aria-labelledby="tasks-heading">
+        <h2 id="tasks-heading">Tasks</h2>
+        <div id="task-list" class="task-list" role="list"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <small>Frontend connects to configured backend API. Make sure backend is reachable.</small>
+    </footer>
   </div>
 
-  <script src="src/app.js"></script>
+  <script src="src/app.js" defer></script>
 </body>
 </html>
